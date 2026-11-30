@@ -5,8 +5,78 @@ subtitle: "Workshop 6: Inferenzstatistik Kategoriell"
 
 ## Aufgabe 1
 
+::: {.panel-tabset}
+## Aufgabe
+
+Datengrundlage: <a href="../data/CatDanceData.csv" download>CatDanceData.csv</a>. Untersuche ob die Fähigkeit von Katzen, tanzen zu können, abhängig von der Trainingsart ist. Das Beispiel wurde in der LE6 vorgestellt. Führe die Analyse nun eigenständig durch:
+
+- Stelle die Null- und die Alternativhypothese auf.
+- Erstelle mit Tabellenkalkulation (Excel/LibreOffice Calc) und jamovi eine Kontingenztabelle für die beiden Variablen Training und Tanzen. Berechne dabei die absoluten und relativen Häufigkeiten der beobachteten Fälle sowie die durch Zufall zu erwartenden Häufigkeiten.
+- Führe einen Chi2-Test durch und nimm ein Signifikanzniveau von 0.05 an. Was ziehst du aufgrund des p-Wertes für eine Schlussfolgerung in Bezug auf die Null- und Alternativhypothese?
+- Wie gross ist der Effekt der Trainingsart und was ziehst du für eine Schlussfolgerung bezüglich der Fragestellung?
+
+## Lösung
+
+Stelle die Null- und die Alternativhypothese auf.
+
+  - H0: Die Anzahl tanzender Katzen ist nicht abhängig von der Trainigsart.
+  - H1: Die Anzahl tanzender Katzen ist abhängig von der Trainingsart.
+
+Erstelle in Excel/LibreOffice Cald und jamovi eine Kontingenztabelle für die beiden Variablen Training und Tanzen. Berechne dabei die absoluten und relativen Häufigkeiten der beobachteten Fälle sowie die durch Zufall zu erwartenden Häufigkeiten.
+
+  - Lösung Tabellenkalkulation siehe <a href="../solutions/BSc_WS6_InfKat_Ex1.xlsx" download>BSc_WS6_InfKat_Ex1.xlsx</a>
+  - Lösung jamovi siehe <a href="../solutions/BSc_WS6_InfKat_Ex1.omv" download>BSc_WS6_InfKat_Ex1.omv</a>
+
+Führe einen Chi2-Test durch und nimm ein Signifikanzniveau von 0.05 an. Was ziehst du aufgrund des p-Wertes für eine Schlussfolgerung in Bezug auf die Null- und Alternativhypothese?
+
+- Der p-Wert ist $<0.001$ und unterhalb des Signifikanzniveaus. Das Testergebnis ist damit signifikant und wir verwerfen die Nullhypothese zu Gunsten der Alternativhypothese.
+- Wir können also annehmen, dass die Trainingsart einen Einfluss darauf hat ob Katzen tanzen können oder nicht.
+
+
+Wie gross ist der Effekt der Trainingsart und was ziehst du für eine Schlussfolgerung bezüglich der Fragestellung?
+
+  - Das Chancenverhältnis (Odd Ratio) der Chancen *Tans-nach-Essen* vs. *Tanz-nach-Zuwendung* beträgt 6.65. Die Chancen von Katzen Tänzer*in zu werden wenn mit dem Anreiz Essen trainiert wird sind um 6.65 mal grösser im Vergleich zum Training mit dem Anreiz Zuwendung.
+  - Mit 95\% Wahrscheinlichkeit sind die Chancen eine tanzende Katze zu werden zwischen 3.0 und 14.8 mal grösser wenn man mit dem Anreiz Essen trainiert. Der Wert von 1 (Chancen wären bei beiden Anreizen gleich) ist im Vertrauensintervall nicht enthalten und damit unterscheiden sich die Chancen signifikant.
+
+:::
+
 ## Aufgabe 2
 
-## Aufgabe 3
+::: {.panel-tabset}
 
-## Aufgabe 4
+## Aufgabe
+
+Wir haben von einer Station die geborenen Kinder kategorisiert (Variable *Geburtstermin*) in Früh-Frühchen (Früh-Frühgeb.), Spät-Frühchen (Spät-Frühgeb.) und Kinder, die zum normalen Geburtstermin auf die Welt gekommen sind (Normalgeb.). Ausserdem haben wir geguckt ob diese Kinder eine Gelbsucht entwickelten oder nicht. Nun wollen wir gucken ob der Geburtstermin (Früh-, Spät-Frühchen oder Normalgeburt) einen Einfluss auf die Ausprägung einer Gelbsucht hat. Datengrundlage: <a href="../data/Gelbsucht.csv" download>Gelbsucht.csv</a>.
+
+- Stelle die Null- und die Alternativhypothese auf.
+- Erstelle in Excel und jamovi eine Kontingenztabelle für die beiden Variablen Gelbsucht und Geburtstermin. Berechne dabei die absoluten und relativen Häufigkeiten der beobachteten Fälle sowie die durch Zufall zu erwartenden Häufigkeiten.
+- Führe einen Chi2-Test durch und nimm ein Signifikanzniveau von 0.05 an. Was ziehst du aufgrund des p-Wertes für eine Schlussfolgerung in Bezug auf die Null- und Alternativhypothese?
+- Wie gross ist der Effekt des Geburtstermins und was ziehst du für eine Schlussfolgerung bezüglich der Fragestellung?
+
+## Lösung
+
+Stelle die Null- und die Alternativhypothese auf.
+
+  - H0: Das Auftreten von Gelbsucht ist unabhängig vom Geburtstermin.
+  - H1: Das Auftreten von Gelbsucht ist abhängig vom Geburtstermin.
+
+Erstelle in Excel und jamovi eine Kontingenztabelle für die beiden Variablen Training und Tanzen. Berechne dabei die absoluten und relativen Häufigkeiten der beobachteten Fälle sowie die durch Zufall zu erwartenden Häufigkeiten.
+
+  - Lösung Tabellenkalkulation siehe <a href="../solutions/BSc_WS6_InfKat_Ex2.xlsx" download>BSc_WS6_InfKat_Ex2.xlsx</a>
+  - Lösung jamovi siehe <a href="../solutions/BSc_WS6_InfKat_Ex2.omv" download>BSc_WS6_InfKat_Ex2.omv</a>
+  
+Führe einen Chi2-Test durch und nimm ein Signifikanzniveau von 0.05 an. Was ziehst du aufgrund des p-Wertes für eine Schlussfolgerung in Bezug auf die Null- und Alternativhypothese?
+
+  - Der p-Wert ist 0.444 und oberhalb des Signifikanzniveaus. Das Testergebnis ist damit nicht signifikant und wir behalten die Nullhypothese bei.
+  - Wir können also annehmen, dass der Geburtstermin keinen Einfluss auf das Auftreten von Gelbsucht hat.
+
+Wie gross ist der Effekt des Geburtstermins und was ziehst du für eine Schlussfolgerung bezüglich der Fragestellung?
+
+  - *jamovi kann Odds Ratios nur für 2x2 Tabellen rechnen. Daher muss hier mit Filtern gearbeitet werden.*
+  - *ACHTUNG: In jamovi müssen die Levels eines Faktors in der richtigen Reihenfolge eingestellt sein. jamovi berechnet Chancen als Fälle in der ersten Zeile geteilt durch Fälle in der zweiten Zeile. jamovi berechnet das Odds Ratio als Verhältnis der Chancen in der ersten Spalte vs. Chancen in der zweiten Spalte.*
+  - Keine Signifikanz heisst nicht, dass es keinen Effekt des Geburtstermin aufs Auftreten von Gelbsucht hat. Daher schauen wir uns die Chancenverhältnisse an.
+  - Mit 95\% Wahrscheinlichkeit sind die Chancen bei Früh-Frühgeburt im Vergleich zum normalen Geburtstermin zwischen 0.61 und 8.08 mal höher eine Gelbsucht zu entwickeln (im Mittel 2.23 höher).
+  - Mit 95\% Wahrscheinlichkeit sind die Chancen bei Spät-Frühgeburt im Vergleich zum normalen Geburtstermin zwischen 0.26 und 3.18 mal höher eine Gelbsucht zu entwickeln (im Mittel 1.10 höher).
+  - In beiden Fällen enthält das Vertrauensintervall den Wert von 1 und damit die Möglichkeit, dass sich die Chancen nicht unterscheiden.
+:::
+

@@ -1,12 +1,594 @@
 ---
 title: "Angewandte Statistik Bachelor of Science"
 subtitle: "Workshop 5: Korrelation und Regression"
+execute:
+  echo: false
 ---
 
 ## Aufgabe 1
 
+Übung Zuordnung Scatterplots und Korrelationskoeffizienten
+
+- Ordne jedem Panel die passenden Pearson und Spearman Korrelationskoeffizienten zu. Die Werte der selben Zeile gehören jeweils zum selben Panel.
+- Wenn du möchtest, kannst du dir die Datei <a href="../data/Correlation_Exercise_Data.csv" download>Correlation_Exercise_Data.csv</a> zu Hilfe nehmen. Sie enthält die zugrunde liegenden Daten.
+
+::: {.panel-tabset}
+
+### Aufgabe
+
+```{r}
+library(tidyverse)
+library(jmv)
+library(knitr)
+library(kableExtra)
+library(patchwork)
+library(table1)
+
+corrdf <- read_csv(
+  "../data/Correlation_Exercise_Data.csv",
+  name_repair = ~c("x", "y", "Type"),  # benennt die index-Spalte explizit
+  col_types = cols(
+    row_id = col_skip(),                          # write.csv(row.names = TRUE)-Index, kein Datensatzwert
+    x      = col_double(),
+    y      = col_double(),
+    Type   = col_factor(c("Exp", "LinPos", "LinNeg", "LinNegPoor",
+                          "OutlierRanked", "Outlier"))
+  )
+)
+```
+
+```{r}
+#| label: fig-corr-zuordnung
+#| fig-width: 9
+#| fig-height: 6.5
+
+plotdf <- corrdf
+zuordnung <- plotdf |>
+  distinct(Type) |>
+  mutate(Panel = factor(LETTERS[row_number()]))
+
+stat <- plotdf |>
+  left_join(zuordnung, by = "Type") |>
+  group_by(Panel) |>
+  summarise(pearson  = cor(x, y),
+            spearman = cor(x, y, method = "spearman"),
+            .groups = "drop")
+plotdf <- plotdf |>
+  left_join(zuordnung, by = "Type")
+plotshuffdf <- plotdf
+plotshuffdf$Panel <- factor(plotshuffdf$Panel, levels=c("B","A","C","D","E"))
+plotdf |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point(alpha = .7) +
+  facet_wrap(~Panel, ncol = 3) +
+  labs(x = "x", y = "y") +
+  theme_bw() +
+  theme(strip.text = element_text(face = "bold", size = 12))
+```
+
+```{r}
+#| label: tbl-corr-zuordnung
+#| tbl-cap: "Ordne jedem Panel die passenden Werte zu."
+
+set.seed(10)
+statshuff <- stat[sample(nrow(stat)),]
+statshuff |>
+  transmute(`Pearson r`    = round(pearson, 2),
+            `Spearman rho` = round(spearman, 2),
+            Panel = "") |>
+  kbl(col.names = c("Pearson r", "Spearman ρ", "Panel"),
+      align = "llc") |>
+  kable_paper("hover", full_width = FALSE)
+```
+
+### Lösung
+
+```{r}
+#| label: fig-corr-scatter
+#| fig-width: 9
+#| fig-height: 6.5
+#| layout-nrow: 1
+
+strip_text <- stat |>
+  mutate(lbl = as.character(str_glue(
+    "{Panel}\nr = {round(pearson, 2)}   ρ = {round(spearman, 2)}"
+  ))) |>
+  pull(lbl) |>
+  setNames(as.character(stat$Panel))
+
+plotdf |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point(alpha = .7) +
+  ## geom_smooth(method = "lm", se = FALSE, colour = "firebrick") +
+  facet_wrap(~Panel, ncol = 3,
+             labeller = labeller(Type = strip_text)) +
+  labs(x = "x", y = "y") +
+  theme_bw() +
+  theme(strip.text = element_text(face = "bold"))
+```
+
+```{r}
+#| label: tbl-corr-zuordnung-loesung
+#| tbl-cap: "Lösung"
+
+stat |>
+  transmute(`Pearson r`    = round(pearson, 2),
+            `Spearman ρ` = round(spearman, 2),
+            Panel) |>
+  kbl(align = "llc") |>
+  kable_paper("hover", full_width = FALSE)
+```
+:::
+
+- A: Beide (+). ρ > r da exponentiell (monoton) und nicht linar steigend.
+- B: Beide (-), stark linear und ähnlich da keine Ausreisser.
+- C: Beide (-), schwach linear und ähnlich da keine Ausreisser.
+- D: Unterschied wegen Ausreissern.
+- E: Beide (+), stark linear und ähnlich da keine Ausreisser.
+
 ## Aufgabe 2
+
+::: {.panel-tabset}
+
+## Aufgabe
+
+Entscheiden Sie für jede der sechs Grafiken, ob ein starker, moderater oder schwacher Zusammenhang zwischen den Variablen besteht und ob ein lineares Modell gültig ist.
+
+```{r identify_relationship, fig.dim=c(8, 7), fig.align='center'}
+# simulate data -----------------------------------------------------
+
+set.seed(9274)
+
+x <- seq(-3, 4, 0.05)
+
+y_s <-  -0.5 * x^3 + x^2 + x + rnorm(length(x), mean = 0, sd = 2)
+y_hockey_stick <-  2 * x^4 + -0.5 * x^3 + x^2 + x + rnorm(length(x), mean = 0, sd = 30)
+y_pos_lin_strong <- 3 * x + rnorm(length(x), mean = 0, sd = 2)
+y_pos_weak <- 3 * x + rnorm(length(x), mean = 0, sd = 20)
+y_pos_weaker <- -3 * x + rnorm(length(x), mean = 0, sd = 10) 
+y_neg_lin_weak <- -3 * x + rnorm(length(x), mean = 0, sd = 5) 
+
+relationship <- tibble(
+  x, y_s, y_hockey_stick, y_pos_lin_strong, y_pos_weak, y_pos_weaker, y_neg_lin_weak
+)
+
+# plot s-shaped -----------------------------------------------------
+rel1 <- ggplot(relationship, aes(x = x, y = y_s)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(a)") +
+  ylab("") +
+  theme_minimal()
+
+# plot hockey stick -------------------------------------------------
+rel2 <- ggplot(relationship, aes(x = x, y = y_hockey_stick)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(b)") +
+  ylab("") +
+  theme_minimal()
+
+# plot linear positive strong ---------------------------------------
+rel3 <- ggplot(relationship, aes(x = x, y = y_pos_lin_strong)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(c)") +
+  ylab("") +
+  theme_minimal()
+
+# plot weak positive ------------------------------------------------
+rel4 <- ggplot(relationship, aes(x = x, y = y_pos_weak)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(d)") +
+  ylab("") +
+  theme_minimal()
+
+# plot weak negativ ----------------------------------------------
+rel5 <- ggplot(relationship, aes(x = x, y = y_pos_weaker)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(e)") +
+  ylab("") +
+  theme_minimal()
+
+# plot negative linear ----------------------------------------------
+rel6 <- ggplot(relationship, aes(x = x, y = y_neg_lin_weak)) +
+  geom_point(size = 2, alpha = .7) +
+  xlab("(f)") +
+  ylab("") +
+  theme_minimal()
+
+(rel1 | rel2 | rel3)/
+  (rel4 | rel5 | rel6)
+
+#cor(relationship)
+```
+
+## Lösung
+
+a) starker Zusammenhang, nicht linear   
+b) starker Zusammenhang, nicht linear   
+c) starker positiver linearer Zusammenhang (r = 0.955) 
+d) schwacher positiver linearer Zusammenhang (r = 0.275)  
+e) schwacher negativer linearer Zusammenhang (r = -0.568)  
+f) moderater bis starker negativer linearer Zusammenhang (r = -0.718)
+
+:::
 
 ## Aufgabe 3
 
+Schneehöhe Gurten
+
+An einem bestimmten Tag wurden die Schneehöhen (in cm) an 9 Skiorten in den Alpen gemessen. Diese Daten zusammen mit den jeweiligen Ortshöhen in Meter über Meer sind in folgender Tabelle dargestellt (siehe <a href="../data/Schneehoehen.csv" download>Schneehoehen.csv</a>):
+ 
+```{r}
+df <- read_csv("../data/Schneehoehen.csv")
+df |>
+  kbl(col.names = c("Ortshöhe", "Schneehöhe (m.ü.M)"),
+      align = "ll") |>
+  kable_paper("hover", full_width = FALSE)
+```
+
+::: {.panel-tabset}
+
+### Aufgbe
+
+- Erstelle ein Streudiagramm
+- Berechne die Korrelationskoeffizienten. Wie interpretierst du diese?
+- Berechne den Achsabschnitt, die Steigung und das Bestimmtheitsmass der Regressionsgerade und zeichne die Gerade in das Streudiagramm.
+  - Wie interpretierst du das Bestimmtheitsmass?
+  - Welche Einheit hat das Bestimmtheitsmass?
+  - Welche Einheiten haben Achsenabschnitt und Steigung?
+- Welche Schneehöhe wird an diesem Tag auf dem Gurten erwartet (Höhe 858 Meter über Meer)?
+
+### Lösung
+
+<a href="../solutions/BSc_WS5_KorrReg_Ex2.omv" download>Jamovi Lösung</a>
+
+
+#### Streudiagramm
+
+- Streudiagramm: **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `Ortshöhe` in *X-Axis*, `Schneehöhe` in *Y-Axis* 
+
+```{r}
+fsize <- 16
+ggplot(df, aes(x = Ortshöhe, y = Schneehöhe)) +
+  geom_point() +
+  geom_smooth(method=lm) +
+  labs(x = "Ortshöhe (m.ü.M)", y = "Schneehöhe (cm)") +
+  theme(axis.text = element_text(size=fsize),
+        axis.title = element_text(size=fsize)) +
+  expand_limits(x = 1900)
+
+stat <- df |>
+  summarise(pearson  = cor(Ortshöhe,Schneehöhe),
+            spearman = cor(Ortshöhe,Schneehöhe, method = "spearman"))
+## stat |>
+##   mutate(`Pearson r`    = round(pearson, 2),
+##          `Spearman ρ` = round(spearman, 2),
+##          .keep = "none") |>
+##   kbl(align = "llc") |>
+##   kable_paper("hover", full_width = FALSE)
+
+jmv::corrMatrix(
+  data = df,
+  vars = vars(Ortshöhe,Schneehöhe),
+  spearman = TRUE,
+  ci = TRUE
+)
+```
+
+#### Korrelation
+
+- Korrelationsanalyse **jamovi** > Register *Regression* > *Correlation Matrix* > `Ortshöhe` und `Schneehöhe` als Variablen auswählen > *Correlation Coefficients* > Häkchen bei *Pearson* setzen > *Additional Options* > Häkchen bei *Report significance* und *Confidence intervals* setzen.
+
+```{r}
+jmv::corrMatrix(
+  data = df,
+  vars = vars(Ortshöhe,Schneehöhe),
+  spearman = TRUE,
+  ci = TRUE
+)
+```
+
+- Der Pearson- und der Spearmankorrelationskoeffizient sind beide sehr hoch, was auf einen starken positiven linearen und monotonen Zusammenhang hinweist.
+- Der Spearmankorrelationskoeffizient ist leicht höher, da der Zusammenhang leicht kurvenförmig ist (siehe Streudiagramm).
+
+#### Regression
+
+- **jamovi** > Register *Analyses* > *Regression* > *Linear Regression* > `Schneehöhe` als *Dependent Variable*, `Ortshöhe` als *Covariates* einfügen > unter *Model Coefficients* Häkchen bei *Estimate* Confidence interval setzen.
+
+```{r}
+## mdl <- lm(Schneehöhe ~ Ortshöhe, data = df)
+## print(mdl)
+## summary(mdl)
+## summarydf <- summary(mdl)
+## coeffci <- confint(mdl)
+## fitdf <- data.frame(R = sqrt(summarydf$r.squared), R2 = summarydf$r.squared)
+## fitdf <- format(fitdf, digits = 2)
+mdl <- jmv::linReg(
+  data = df,
+  dep = Schneehöhe,
+  covs = Ortshöhe,
+  blocks = list(
+    list("Ortshöhe")),
+  refLevels = list()
+)
+coefs     <- mdl$models[[1]]$coef$asDF
+intercept <- coefs$est[coefs$term == "Intercept"]
+slope     <- coefs$est[coefs$term == "Schneehoehe"]
+fit <- mdl$modelFit$asDF
+R   <- fit$r
+R2  <- fit$r2
+```
+
+- Der Achsenabschnitt beträgt `r round(intercept, digits = 2)` m.
+- Die Steigung der Regressionsgeraden beträgt `r round(slope, digits = 2)` cm/m.
+- Das Bestimmtheitsmass $R^2$ sagt, dass `r round(R2*100, digits = 2)`% der Varianz der Schneehöhe durch das Modell, d.h. durch die Ortshöhe, erklärt werden können. Da der Wert grösser als 50\% ist kann man von einer starken Abhängigkeit der Schneehöhe von der Ortshöhe sprechen. Die Wurzel von $R^2$ entspricht dem Pearson-Korrelationskoeffizient (Achtung: gilt nur für einfache lineare Regression).
+
+#### Geradengleichung
+
+Schneehöhe = -108.9 + 0.154 $\cdot$ Ortshöhe
+
+#### Schneehöhe Gurten
+
+-108.9 cm + 0.154 cm $\cdot$ 858 m = 23.2 cm
+:::
+
 ## Aufgabe 4
+
+Es liegen Daten zu Grösse und Gewicht von M&Ms vor (<a href="../data/MMs-mass-size.csv" download>MMs-mass-size.csv</a>).
+
+```{r}
+df <- read_csv("../data/MMs-mass-size.csv")
+```
+
+::: {.panel-tabset}
+### Aufgabe
+
+- Erstelle ein Streudiagramm für den Zusammenhang des M&Ms Gewichts und dem minimalen M&Ms Durchmesser
+- Berechne die Korrelationskoeffizienten.
+  - Wie interpretierst du diese?
+  - Spielt es eine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt?
+- Berechne eine einfache lineare Regression für das M&Ms Gewicht in Abhängigkeit des minimalen M&Ms Durchmessers.
+  - Zeichne die Regressionsgerade ins Streudiagramm
+  - Wie gross ist der Achsabschnitt?
+  - Wir gross ist die Steigung der Regressionsgeraden?
+  - Interpretiere das Bestimmtheitsmass
+  - Notiere die Gleichung für Regressionsgerade.
+- Welches Gewicht hat ein zufällig ausgewähltes M&Ms mit einem minimalen Durchmesser von 14.3 mm?
+
+### Lösung
+
+<a href="../solutions/BSc_WS5_KorrReg_Ex3.omv" download>Jamovi Lösung</a>
+
+```{r}
+ggplot(df, aes(x = DurchmesserMin, y = Gewicht)) +
+  geom_point() +
+  ## geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "", x = "DurchmesserMin (cm)", y = "Gewicht (g)")
+```
+
+#### Korrelation
+
+```{r}
+res <- jmv::corrMatrix(
+  data = df,
+  vars = vars(Gewicht,DurchmesserMin),
+  spearman = TRUE,
+  ci = TRUE
+)
+
+m <- res$matrix
+r   <- unname(m$getCell(rowKey = "DurchmesserMin", col = "Gewicht[r]")$value)    # Pearson
+rho <- unname(m$getCell(rowKey = "DurchmesserMin", col = "Gewicht[rho]")$value)  # Spearman
+
+```
+
+- Der Pearson Korrelationskoeffizient beträgt `r round(r, digits = 2)`
+- Der Spearman Korrelationskoeffizient beträgt `r round(rho, digits = 2)`
+- Im Streudiagramm ist ein linearer Zusammenhang zu erkennen ohne nennenswerte Ausreisser, welche den Pearson Korrelationskoeffizienten massgeblich beeinflussen.
+- Da der Zusammenhang ziemlich linear erscheint und keine Ausreisser vorhanden sind, sind die beiden Korrelationskoeffizienten ähnlich.
+- Der Zusammenhang liegt an der Grenze von mittel zu stark (>0.7). Es handelt sich um einen mittleren bis starken positiven Zusammenhang zwischen dem minimalen M&Ms Durchmesser und dem M&Ms Gewicht.
+- Für die Korrelationswerte spielt es keine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt.
+
+#### Regression
+
+```{r}
+ggplot(df, aes(x = DurchmesserMin, y = Gewicht)) +
+  geom_point() +
+  ## geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "", x = "DurchmesserMin (cm)", y = "Gewicht (g)")
+```
+
+```{r}
+mdl <- jmv::linReg(
+  data = df,
+  dep = Gewicht,
+  covs = DurchmesserMin,
+  blocks = list(
+    list("DurchmesserMin")),
+  refLevels = list()
+)
+
+coefs     <- mdl$models[[1]]$coef$asDF
+intercept <- coefs$est[coefs$term == "Intercept"]
+slope     <- coefs$est[coefs$term == "DurchmesserMin"]
+
+fit <- mdl$modelFit$asDF
+R   <- fit$r
+R2  <- fit$r2
+
+mdl_lm <- lm(Gewicht ~ DurchmesserMin, data = df)
+mdlpred <- predict(mdl_lm,
+                   newdata  = data.frame(DurchmesserMin = c(14.3)),
+                   interval = "prediction")   # or "confidence" for the mean
+```
+
+- Der Achsenabschnitt beträgt `r round(intercept, digits = 2)` g.
+- Die Steigung der Regressionsgeraden beträgt `r round(slope, digits = 2)` g/mm.
+- Das Bestimmtheitsmass ist R^2^ = `r round(R2, digits = 2)`.
+- Der minimale M&Ms Durchmesser erklärt damit `r round(R2*100, digits = 2)`% der Varianz des M&Ms Gewichts.
+
+Die Gleichung der Regressionsgerade lautet
+
+Gewicht = `r round(intercept, digits = 2)` + `r round(slope, digits = 2)` $\cdot$ DurchmesserMin
+
+Wir können nun den minimalen Durchmesser von 14.3 mm einsetzen und das Gewicht voraussagen:
+
+Gewicht = `r round(intercept, digits = 2)` + `r round(slope, digits = 2)` $\cdot$ 14.3 = `r round(intercept + slope*14.3, digits = 2)` g
+
+
+### Codebook
+
+- `Gewicht`: M&Ms Gewicht in g
+- `DurchmesserMin`: Minimaler M&Ms Durchmesser in mm
+- `DurchmesserMax`: Maximaler M&Ms Durchmesser in mm
+
+:::
+
+
+
+## Aufgabe 5
+
+::: {.panel-tabset}
+
+Besteht ein Zusammenhang zwischen Körpergrösse und Schuhgrösse bei den Physiotherapie-Studierenden. Arbeite mit dem Datensatz `physio.csv`.
+
+## Aufgabe
+
+0. Lade den Datensatz `physio.csv` in **jamovi**.
+1. Formuliere die Hypothesen.
+2. Beschreibe die interessierenden Variablen deskriptiv inkl. Grafik
+3. Führe eine Korrelationsanalyse durch.
+4. Interpretiere das Resultat.
+
+## Lösung
+
+1. Formuliere die Hypothesen.
+
+* $H_0: \rho = 0$: Es besteht kein Zusammenhang zwischen Schuhgrösse und Körpergrösse.
+* $H_A: \rho \neq 0$: Es besteht ein Zusammenhang zwischen Schuhgrösse und Körpergrösse.
+
+2. Beschreiben interessierenden Variablen deskriptiv inkl. Grafik.
+
+* Deskriptive Statistik: **jamovi** > Register *Analyses* > *Exploration* > *Descriptives* > `Groesse` und  `Schuhgroesse` in *Variables*
+* Streudiagramm: **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `Groesse` in *X-Axis*, `Schuhgroesse` in *Y-Axis* 
+
+```{r, eval=TRUE}
+phy <- read_csv("../data/physio.csv")
+
+jmv::descriptives(
+  data = phy,
+  vars = vars(Groesse, Schuhgroesse),
+  sd = TRUE
+)
+
+library(scatr)
+scatr::scat(data = phy, x = "Groesse", y = "Schuhgroesse")
+```
+
+3. Führe eine Korrelationsanalyse durch.
+
+* **jamovi** > Register *Regression* > *Correlation Matrix* > `Groesse` und `Schuhgroesse` als Variablen auswählen > *Correlation Coefficients* > Häkchen bei *Pearson* setzen > *Additional Options* > Häkchen bei *Report significance* und *Confidence intervals* setzen.  
+
+```{r, eval=TRUE}
+corrMatrix(
+  data = phy,
+  vars = vars(Groesse, Schuhgroesse),
+  spearman = FALSE,
+  ci = TRUE
+)
+```
+
+4. Interpretiere das Resultat.
+
+* **Geprüft wurde der Zusammenhang zwischen Körpergrösse und Schuhgrösse. Die Korrelationsanalyse ergab einen moderat bis starken positiven Zusammenhang zwischen Körpergrösse und Schuhgrösse, $p$ = .85 [.8152, .8861], p < .0001.**   
+* Hinweis zu Interpretation von $p$-Wert und 95%-CI: Das 95%-CI beinhaltet den Nullwert nicht, womit $\rho = 0$ ein nicht plausibler Korrelationskoeffizient ist. Auch der p-Wert von <0.05 besagt, dass sich der Korrelationskoeffizient signifikant von 0 unterscheidet.
+
+:::
+
+## Aufgabe 6
+
+::: {.panel-tabset}
+Um Zusammenhänge richtig zu interpretieren, ist es wichtig, stets als Erstes die Grafiken anzuschauen. Um dies zu illustrieren, analysieren wir den Datensatz `anscombe.csv`. Dieser besteht aus 4 x-y-Kombinationen (x1-y1, x2-y2 etc) die alle die gleichen statistischen Merkmale (Mittelwert, Standardabweichung, Korrelationskoeffizient nach Pearson etc. aufweisen) und trotzdem völlig unterschiedlich sind.   
+
+```{r, eval=TRUE}
+anscombe <- read_csv("../data/anscombe.csv")
+```
+
+Laden Sie den Datensatz `anscombe.csv` in **jamovi**.
+
+## Aufgabe
+
+0. Laden Sie den Datensatz `anscombe.csv` in **jamovi**. Sie müssen die `x1` - `x4`-Variablen in jamovi als *continuous-integer* kategorisieren.
+
+1. Berechnen Sie Mittelwert und Standardabweichung für jede Variable. Was fällt Ihnen auf?
+2. Berechnen Sie die Korrelationskoeffizienten nach Pearson $p$ für die 4 x-y-Paare.
+3. Erstellen Sie für jedes x-y-Paar eine Grafik.
+
+## Lösung
+
+1. Berechnen Sie Mittelwert und Standardabweichung für jede Variable. Was fällt Ihnen auf? 
+
+* **jamovi** > Register *Analyses* > *Exploration* > *Descriptives* > Alle Variablen `x1` - `y4` als *Variables* auswählen.
+
+```{r, eval=TRUE}
+jmv::descriptives(
+  data = anscombe,
+  vars = vars(x1, x2, x3, x4, y1, y2, y3, y4),
+  missing = FALSE,
+  median = FALSE,
+  min = FALSE,
+  max = FALSE,
+  sd = TRUE
+) 
+```
+
+
+* Die `x`-Variablen haben alle den gleichen Mittelwert 9 und die gleiche Standardabweichung 3.32.    
+* Die `y`-Variablen haben alle den gleichen Mittelwert 7.5 und die gleiche Standardabweichung 2.03.  
+
+2. Berechnen Sie die Korrelationskoeffizienten nach Pearson für die vier x-y-Paare.   
+
+* Erstellen Sie eine Korrelationsmatrix mit allen x- und y-Variablen. Lesen Sie den Korrelationskoeffizienten für die zusammengehörenden Paare `x1-y1`, `x2-y2`, `x3-y3` und `x4-y4` ab.
+
+* **jamovi** > Register *Analyses* > *Regression* > *Correlation Matrix* > Alle Variablen `x1` - `y4` als *Variables* auswählen > *Correlation Coefficients* > *Pearson* auswählen > in der angezeigten Korrelations-Matrix die Korrelationskoeffizienten für die zusammengehörenden Paare ablesen.
+
+```{r}
+jmv::corrMatrix(
+  data = anscombe,
+  vars = vars(x1, x2, x3, x4, y1, y2, y3, y4),
+  sig = FALSE
+)
+```
+
+Paar | $r$
+|:---- |:-----|
+x1-y1 | .8164
+x2-y2 | .8162
+x3-y3 | .8163
+x4-y4 | .8165   
+
+* Bis auf die 3. Stelle nach dem Komma sind alle Korrelationskoeffizienten gleich und weisen auf einen starken Zusammenhang hin.  
+
+3. Erstellen Sie für jedes x-y-Paar eine Grafik.   
+
+* Variante 1: Gleiche Einstellungen wie oben und unter *Plot* > Häkchen bei *Correlation Matrix* setzen. Die ausgegebenen Grafiken sind relativ klein und schlecht lesbar. Besser, aber etwas aufwändiger ist ...  
+* Variante 2: **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `x1` in X-Axis und `y1` in Y-Axis einfügen, *Regression Line* > Häkchen bei *Linear*. Das Gleiche für die übrigen drei Datenpaare `x2-y2`, `x3-y3` und `x4-y4` wiederholen.   
+
+```{r, eval=TRUE, fig.align='center'}
+anscombe_m <- read_csv("../data/anscombe_m.csv")
+
+ggplot(anscombe_m, aes(x, y)) + 
+  # geom_point(size=5, color="red", fill="orange", shape=21) +
+  geom_point(size=5, color="white", fill = "red", shape=21, alpha = .6) +
+  geom_smooth(method="lm", fill=NA, fullrange=TRUE) + 
+  facet_wrap(~set, ncol=2) +
+  theme_minimal()
+```
+
+1. Das erste Datenpaar `x1-y1` entspricht recht gut einem linearen Zusammenhang.    
+2. Das zweite Datenpaar `x2-y2` zeigt keinen linearen Zusammenhang.     
+3. Das dritte Datenpaar `x3-y3` zeigt einen Ausreisser, der nicht mit einem linearen Modell vereinbar ist.   
+4. Das vierte Datenpaar `x4-y4`zeigt ebenfalls ein Muster, das nicht mit einem linearen Modell vereinbar ist.
+
+* *Was lernen wir daraus? Ein Korrelationskoeffizient alleine kann keine Aussage zur Art eines Zusammenhangs machen. Wir müssen ihn immer im Zusammenhang mit einer Grafik beurteilen.* 
+:::
+
