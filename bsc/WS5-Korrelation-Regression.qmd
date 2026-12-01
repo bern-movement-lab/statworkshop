@@ -118,13 +118,13 @@ stat |>
   kbl(align = "llc") |>
   kable_paper("hover", full_width = FALSE)
 ```
-:::
 
 - A: Beide (+). ρ > r da exponentiell (monoton) und nicht linar steigend.
 - B: Beide (-), stark linear und ähnlich da keine Ausreisser.
 - C: Beide (-), schwach linear und ähnlich da keine Ausreisser.
 - D: Unterschied wegen Ausreissern.
 - E: Beide (+), stark linear und ähnlich da keine Ausreisser.
+:::
 
 ## Aufgabe 2
 
