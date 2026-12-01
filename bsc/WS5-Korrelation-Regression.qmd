@@ -449,9 +449,11 @@ Gewicht = `r round(intercept, digits = 2)` + `r round(slope, digits = 2)` $\cdot
 
 ::: {.panel-tabset}
 
-Besteht ein Zusammenhang zwischen Körpergrösse und Schuhgrösse bei den Physiotherapie-Studierenden. Arbeite mit dem Datensatz `physio.csv`.
-
 ## Aufgabe
+
+Besteht ein Zusammenhang zwischen Körpergrösse und Schuhgrösse bei den Physiotherapie-Studierenden?
+
+Arbeite mit dem Datensatz <a href="../data/physio.csv" download>physio.csv</a>.
 
 0. Lade den Datensatz `physio.csv` in **jamovi**.
 1. Formuliere die Hypothesen.
@@ -506,16 +508,17 @@ corrMatrix(
 
 ## Aufgabe 6
 
+Um Zusammenhänge richtig zu interpretieren, ist es wichtig, stets als Erstes die Grafiken anzuschauen. Um dies zu illustrieren, analysieren wir den Datensatz `anscombe.csv`. Dieser besteht aus 4 x-y-Kombinationen (x1-y1, x2-y2 etc) die alle die gleichen statistischen Merkmale (Mittelwert, Standardabweichung, Korrelationskoeffizient nach Pearson etc. aufweisen) und trotzdem völlig unterschiedlich sind.
+
 ::: {.panel-tabset}
-Um Zusammenhänge richtig zu interpretieren, ist es wichtig, stets als Erstes die Grafiken anzuschauen. Um dies zu illustrieren, analysieren wir den Datensatz `anscombe.csv`. Dieser besteht aus 4 x-y-Kombinationen (x1-y1, x2-y2 etc) die alle die gleichen statistischen Merkmale (Mittelwert, Standardabweichung, Korrelationskoeffizient nach Pearson etc. aufweisen) und trotzdem völlig unterschiedlich sind.   
 
 ```{r, eval=TRUE}
 anscombe <- read_csv("../data/anscombe.csv")
 ```
 
-Laden Sie den Datensatz `anscombe.csv` in **jamovi**.
-
 ## Aufgabe
+
+Laden Sie den Datensatz <a href="../data/anscombe.csv" download>anscombe.csv</a> in **jamovi**.
 
 0. Laden Sie den Datensatz `anscombe.csv` in **jamovi**. Sie müssen die `x1` - `x4`-Variablen in jamovi als *continuous-integer* kategorisieren.
 
