@@ -202,12 +202,12 @@ rel6 <- ggplot(relationship, aes(x = x, y = y_neg_lin_weak)) +
 
 ## Lösung
 
-a) starker Zusammenhang, nicht linear   
-b) starker Zusammenhang, nicht linear   
+a) starker Zusammenhang, nicht linear
+b) starker Zusammenhang, nicht linear
 c) starker positiver linearer Zusammenhang (r = 0.955) 
-d) schwacher positiver linearer Zusammenhang (r = 0.275)  
-e) schwacher negativer linearer Zusammenhang (r = -0.568)  
-f) moderater bis starker negativer linearer Zusammenhang (r = -0.718)
+d) schwacher positiver linearer Zusammenhang (r = 0.275)
+e) mittlerer negativer linearer Zusammenhang (r = -0.568)
+f) starker negativer linearer Zusammenhang (r = -0.718)
 
 :::
 
@@ -215,7 +215,7 @@ f) moderater bis starker negativer linearer Zusammenhang (r = -0.718)
 
 Schneehöhe Gurten
 
-An einem bestimmten Tag wurden die Schneehöhen (in cm) an 9 Skiorten in den Alpen gemessen. Diese Daten zusammen mit den jeweiligen Ortshöhen in Meter über Meer sind in folgender Tabelle dargestellt (siehe <a href="../data/Schneehoehen.csv" download>Schneehoehen.csv</a>):
+An einem bestimmten Tag wurden die Schneehöhen (in cm) an 10 Skiorten in den Alpen gemessen. Diese Daten zusammen mit den jeweiligen Ortshöhen in Meter über Meer sind in folgender Tabelle dargestellt (siehe <a href="../data/Schneehoehen.csv" download>Schneehoehen.csv</a>):
  
 ```{r}
 df <- read_csv("../data/Schneehoehen.csv")
@@ -227,30 +227,31 @@ df |>
 
 ::: {.panel-tabset}
 
-### Aufgbe
+### Aufgabe
 
-- Erstelle ein Streudiagramm
-- Berechne die Korrelationskoeffizienten. Wie interpretierst du diese?
-- Berechne den Achsabschnitt, die Steigung und das Bestimmtheitsmass der Regressionsgerade und zeichne die Gerade in das Streudiagramm.
-  - Wie interpretierst du das Bestimmtheitsmass?
-  - Welche Einheit hat das Bestimmtheitsmass?
-  - Welche Einheiten haben Achsenabschnitt und Steigung?
-- Welche Schneehöhe wird an diesem Tag auf dem Gurten erwartet (Höhe 858 Meter über Meer)?
+1. Erstelle ein Streudiagramm
+2. Berechne die Korrelationskoeffizienten. Wie interpretierst du diese?
+3. Berechne den Achsabschnitt, die Steigung und das Bestimmtheitsmass der Regressionsgerade und zeichne die Gerade in das Streudiagramm.
+   - Wie interpretierst du das Bestimmtheitsmass?
+   - Welche Einheit hat das Bestimmtheitsmass?
+   - Welche Einheiten haben Achsenabschnitt und Steigung?
+4. Welche Schneehöhe wird an diesem Tag auf dem Gurten erwartet (Höhe 858 Meter über Meer)?
 
 ### Lösung
 
-<a href="../solutions/BSc_WS5_KorrReg_Ex2.omv" download>Jamovi Lösung</a>
+<a href="../solutions/BSc_WS5_KorrReg_Ex3.omv" download>Jamovi Lösung</a>
 
+1. Erstelle ein Streudiagramm
 
-#### Streudiagramm
+-------------------------------------------------------------------------------
 
-- Streudiagramm: **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `Ortshöhe` in *X-Axis*, `Schneehöhe` in *Y-Axis* 
+Streudiagramm: **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `Ortshöhe` in *X-Axis*, `Schneehöhe` in *Y-Axis* 
 
 ```{r}
 fsize <- 16
 ggplot(df, aes(x = Ortshöhe, y = Schneehöhe)) +
   geom_point() +
-  geom_smooth(method=lm) +
+  ## geom_smooth(method=lm) +
   labs(x = "Ortshöhe (m.ü.M)", y = "Schneehöhe (cm)") +
   theme(axis.text = element_text(size=fsize),
         axis.title = element_text(size=fsize)) +
@@ -266,17 +267,13 @@ stat <- df |>
 ##   kbl(align = "llc") |>
 ##   kable_paper("hover", full_width = FALSE)
 
-jmv::corrMatrix(
-  data = df,
-  vars = vars(Ortshöhe,Schneehöhe),
-  spearman = TRUE,
-  ci = TRUE
-)
 ```
 
-#### Korrelation
+2. Berechne die Korrelationskoeffizienten. Wie interpretierst du diese?
 
-- Korrelationsanalyse **jamovi** > Register *Regression* > *Correlation Matrix* > `Ortshöhe` und `Schneehöhe` als Variablen auswählen > *Correlation Coefficients* > Häkchen bei *Pearson* setzen > *Additional Options* > Häkchen bei *Report significance* und *Confidence intervals* setzen.
+-------------------------------------------------------------------------------
+
+Korrelationsanalyse **jamovi** > Register *Regression* > *Correlation Matrix* > `Ortshöhe` und `Schneehöhe` als Variablen auswählen > *Correlation Coefficients* > Häkchen bei *Pearson* setzen > *Additional Options* > Häkchen bei *Report significance* und *Confidence intervals* setzen.
 
 ```{r}
 jmv::corrMatrix(
@@ -290,45 +287,62 @@ jmv::corrMatrix(
 - Der Pearson- und der Spearmankorrelationskoeffizient sind beide sehr hoch, was auf einen starken positiven linearen und monotonen Zusammenhang hinweist.
 - Der Spearmankorrelationskoeffizient ist leicht höher, da der Zusammenhang leicht kurvenförmig ist (siehe Streudiagramm).
 
-#### Regression
+3. Berechne den Achsabschnitt, die Steigung und das Bestimmtheitsmass der Regressionsgerade und zeichne die Gerade in das Streudiagramm.
+   - Wie interpretierst du das Bestimmtheitsmass?
+   - Welche Einheit hat das Bestimmtheitsmass?
+   - Welche Einheiten haben Achsenabschnitt und Steigung?
 
-- **jamovi** > Register *Analyses* > *Regression* > *Linear Regression* > `Schneehöhe` als *Dependent Variable*, `Ortshöhe` als *Covariates* einfügen > unter *Model Coefficients* Häkchen bei *Estimate* Confidence interval setzen.
+-------------------------------------------------------------------------------
+
+**jamovi** > Register *Analyses* > *Regression* > *Linear Regression* > `Schneehöhe` als *Dependent Variable*, `Ortshöhe` als *Covariates* einfügen > unter *Model Coefficients* Häkchen bei *Estimate* Confidence interval setzen.
 
 ```{r}
-## mdl <- lm(Schneehöhe ~ Ortshöhe, data = df)
-## print(mdl)
-## summary(mdl)
-## summarydf <- summary(mdl)
-## coeffci <- confint(mdl)
-## fitdf <- data.frame(R = sqrt(summarydf$r.squared), R2 = summarydf$r.squared)
-## fitdf <- format(fitdf, digits = 2)
-mdl <- jmv::linReg(
-  data = df,
-  dep = Schneehöhe,
-  covs = Ortshöhe,
-  blocks = list(
-    list("Ortshöhe")),
-  refLevels = list()
-)
-coefs     <- mdl$models[[1]]$coef$asDF
-intercept <- coefs$est[coefs$term == "Intercept"]
-slope     <- coefs$est[coefs$term == "Schneehoehe"]
-fit <- mdl$modelFit$asDF
-R   <- fit$r
-R2  <- fit$r2
+ ## mdl <- lm(Schneehöhe ~ Ortshöhe, data = df)
+ ## print(mdl)
+ ## summary(mdl)
+ ## summarydf <- summary(mdl)
+ ## coeffci <- confint(mdl)
+ ## fitdf <- data.frame(R = sqrt(summarydf$r.squared), R2 = summarydf$r.squared)
+ ## fitdf <- format(fitdf, digits = 2)
+ mdl <- jmv::linReg(
+   data = df,
+   dep = Schneehöhe,
+   covs = Ortshöhe,
+   blocks = list(
+     list("Ortshöhe")),
+   refLevels = list()
+ )
+ mdl
+ coefs     <- mdl$models[[1]]$coef$asDF
+ intercept <- coefs$est[coefs$term == "Intercept"]
+ slope     <- coefs$est[coefs$term == "Ortshöhe"]
+ fit <- mdl$modelFit$asDF
+ R   <- fit$r
+ R2  <- fit$r2
+ ggplot(df, aes(x = Ortshöhe, y = Schneehöhe)) +
+   geom_point() +
+   geom_smooth(method=lm) +
+   labs(x = "Ortshöhe (m.ü.M)", y = "Schneehöhe (cm)") +
+   theme(axis.text = element_text(size=fsize),
+         axis.title = element_text(size=fsize)) +
+   expand_limits(x = 1900)
 ```
 
-- Der Achsenabschnitt beträgt `r round(intercept, digits = 2)` m.
+- Der Achsenabschnitt beträgt `r round(intercept, digits = 2)` cm.
 - Die Steigung der Regressionsgeraden beträgt `r round(slope, digits = 2)` cm/m.
 - Das Bestimmtheitsmass $R^2$ sagt, dass `r round(R2*100, digits = 2)`% der Varianz der Schneehöhe durch das Modell, d.h. durch die Ortshöhe, erklärt werden können. Da der Wert grösser als 50\% ist kann man von einer starken Abhängigkeit der Schneehöhe von der Ortshöhe sprechen. Die Wurzel von $R^2$ entspricht dem Pearson-Korrelationskoeffizient (Achtung: gilt nur für einfache lineare Regression).
 
+4. Welche Schneehöhe wird an diesem Tag auf dem Gurten erwartet (Höhe 858 Meter über Meer)?
+
+-------------------------------------------------------------------------------
+
 #### Geradengleichung
 
-Schneehöhe = -108.9 + 0.154 $\cdot$ Ortshöhe
+Schneehöhe = `r round(intercept, digits = 2)` + `r round(slope, digits = 2)` $\cdot$ Ortshöhe
 
 #### Schneehöhe Gurten
 
--108.9 cm + 0.154 cm $\cdot$ 858 m = 23.2 cm
+`r round(intercept, digits = 2)` cm + `r round(slope, digits = 2)` cm/m $\cdot$ 858 m = `r round(intercept + slope*858, digits = 2)` cm
 :::
 
 ## Aufgabe 4
@@ -342,21 +356,25 @@ df <- read_csv("../data/MMs-mass-size.csv")
 ::: {.panel-tabset}
 ### Aufgabe
 
-- Erstelle ein Streudiagramm für den Zusammenhang des M&Ms Gewichts und dem minimalen M&Ms Durchmesser
-- Berechne die Korrelationskoeffizienten.
-  - Wie interpretierst du diese?
-  - Spielt es eine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt?
-- Berechne eine einfache lineare Regression für das M&Ms Gewicht in Abhängigkeit des minimalen M&Ms Durchmessers.
-  - Zeichne die Regressionsgerade ins Streudiagramm
-  - Wie gross ist der Achsabschnitt?
-  - Wir gross ist die Steigung der Regressionsgeraden?
-  - Interpretiere das Bestimmtheitsmass
-  - Notiere die Gleichung für Regressionsgerade.
-- Welches Gewicht hat ein zufällig ausgewähltes M&Ms mit einem minimalen Durchmesser von 14.3 mm?
+1. Erstelle ein Streudiagramm für den Zusammenhang des M&Ms Gewichts und dem minimalen M&Ms Durchmesser
+2. Berechne die Korrelationskoeffizienten.
+   - Wie interpretierst du diese?
+   - Spielt es eine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt?
+3. Berechne eine einfache lineare Regression für das M&Ms Gewicht in Abhängigkeit des minimalen M&Ms Durchmessers.
+   - Zeichne die Regressionsgerade ins Streudiagramm
+   - Wie gross ist der Achsabschnitt?
+   - Wir gross ist die Steigung der Regressionsgeraden?
+   - Interpretiere das Bestimmtheitsmass
+   - Notiere die Gleichung für Regressionsgerade.
+4. Welches Gewicht hat ein zufällig ausgewähltes M&Ms mit einem minimalen Durchmesser von 14.3 mm?
 
 ### Lösung
 
-<a href="../solutions/BSc_WS5_KorrReg_Ex3.omv" download>Jamovi Lösung</a>
+<a href="../solutions/BSc_WS5_KorrReg_Ex4.omv" download>Jamovi Lösung</a>
+
+1. Erstelle ein Streudiagramm für den Zusammenhang des M&Ms Gewichts und dem minimalen M&Ms Durchmesser
+
+-------------------------------------------------------------------------------
 
 ```{r}
 ggplot(df, aes(x = DurchmesserMin, y = Gewicht)) +
@@ -364,6 +382,14 @@ ggplot(df, aes(x = DurchmesserMin, y = Gewicht)) +
   ## geom_smooth(method = "lm", se = FALSE) +
   labs(title = "", x = "DurchmesserMin (cm)", y = "Gewicht (g)")
 ```
+
+Beachte beim Erstellen des Streudiagramms die korrekte Beschriftung der Achsen mit Variable und Einheit.
+
+2. Berechne die Korrelationskoeffizienten.
+   - Wie interpretierst du diese?
+   - Spielt es eine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt?
+
+-------------------------------------------------------------------------------
 
 #### Korrelation
 
@@ -374,7 +400,7 @@ res <- jmv::corrMatrix(
   spearman = TRUE,
   ci = TRUE
 )
-
+res
 m <- res$matrix
 r   <- unname(m$getCell(rowKey = "DurchmesserMin", col = "Gewicht[r]")$value)    # Pearson
 rho <- unname(m$getCell(rowKey = "DurchmesserMin", col = "Gewicht[rho]")$value)  # Spearman
@@ -388,12 +414,21 @@ rho <- unname(m$getCell(rowKey = "DurchmesserMin", col = "Gewicht[rho]")$value) 
 - Der Zusammenhang liegt an der Grenze von mittel zu stark (>0.7). Es handelt sich um einen mittleren bis starken positiven Zusammenhang zwischen dem minimalen M&Ms Durchmesser und dem M&Ms Gewicht.
 - Für die Korrelationswerte spielt es keine Rolle welche Variable auf der x-Achse und welche Variable auf der y-Achse liegt.
 
+3. Berechne eine einfache lineare Regression für das M&Ms Gewicht in Abhängigkeit des minimalen M&Ms Durchmessers.
+   - Zeichne die Regressionsgerade ins Streudiagramm
+   - Wie gross ist der Achsabschnitt?
+   - Wir gross ist die Steigung der Regressionsgeraden?
+   - Interpretiere das Bestimmtheitsmass
+   - Notiere die Gleichung für Regressionsgerade.
+
+-------------------------------------------------------------------------------
+
 #### Regression
 
 ```{r}
 ggplot(df, aes(x = DurchmesserMin, y = Gewicht)) +
   geom_point() +
-  ## geom_smooth(method = "lm", se = FALSE) +
+  geom_smooth(method = "lm") +
   labs(title = "", x = "DurchmesserMin (cm)", y = "Gewicht (g)")
 ```
 
@@ -406,7 +441,7 @@ mdl <- jmv::linReg(
     list("DurchmesserMin")),
   refLevels = list()
 )
-
+mdl
 coefs     <- mdl$models[[1]]$coef$asDF
 intercept <- coefs$est[coefs$term == "Intercept"]
 slope     <- coefs$est[coefs$term == "DurchmesserMin"]
@@ -429,6 +464,10 @@ mdlpred <- predict(mdl_lm,
 Die Gleichung der Regressionsgerade lautet
 
 Gewicht = `r round(intercept, digits = 2)` + `r round(slope, digits = 2)` $\cdot$ DurchmesserMin
+
+4. Welches Gewicht hat ein zufällig ausgewähltes M&Ms mit einem minimalen Durchmesser von 14.3 mm?
+
+-------------------------------------------------------------------------------
 
 Wir können nun den minimalen Durchmesser von 14.3 mm einsetzen und das Gewicht voraussagen:
 
@@ -518,13 +557,13 @@ anscombe <- read_csv("../data/anscombe.csv")
 
 ## Aufgabe
 
-Laden Sie den Datensatz <a href="../data/anscombe.csv" download>anscombe.csv</a> in **jamovi**.
+Lade den Datensatz <a href="../data/anscombe.csv" download>anscombe.csv</a> in **jamovi**.
 
-0. Laden Sie den Datensatz `anscombe.csv` in **jamovi**. Sie müssen die `x1` - `x4`-Variablen in jamovi als *continuous-integer* kategorisieren.
+0. Lade den Datensatz `anscombe.csv` in **jamovi**. Man muss die `x1` - `x4`-Variablen in jamovi als *continuous-integer* kategorisieren.
 
-1. Berechnen Sie Mittelwert und Standardabweichung für jede Variable. Was fällt Ihnen auf?
-2. Berechnen Sie die Korrelationskoeffizienten nach Pearson $p$ für die 4 x-y-Paare.
-3. Erstellen Sie für jedes x-y-Paar eine Grafik.
+1. Berechne Mittelwert und Standardabweichung für jede Variable. Was fällt dir auf?
+2. Berechne die Korrelationskoeffizienten nach Pearson $p$ für die 4 x-y-Paare.
+3. Erstelle für jedes x-y-Paar eine Grafik. Was fällt dir auf?
 
 ## Lösung
 
