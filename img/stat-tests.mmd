@@ -4,6 +4,8 @@ flowchart LR
     A --> A1[n > 100] 
     A1 --> A11[Student's t]
     A --> A2[Kleiner Umfang]
+    A --> A3[n < 30]
+    A3 --> A12[Nicht Normalverteilt]
     A2 --> A11[Normalverteilt]
     A2 --> A12[Nicht Normalverteilt]
     A11 --> A111[Student's t]
@@ -12,6 +14,8 @@ flowchart LR
     B --> B1[Abhängige Stichproben]
     B1 --> B11[N > 100] 
     B1 --> B12[Kleiner Umfang] 
+    B1 --> B13[n<30]
+    B13 --> B122[Differenzen Nicht Normalverteilt]
     B12 --> B121[Differenzen Normalverteilt]
     B11 --> B121
     B121 --> B1211[Student's t]
@@ -20,7 +24,9 @@ flowchart LR
 
     B --> B2[Unabhängige Stichproben]
     B2 --> B21[N > 100 in jeder Gruppe] 
-    B2 --> B22[Kleiner Umfang]
+    B2 --> B22[Kleiner Umfang in jeder Gruppe]
+    B2 --> B23[n<30 in min. 1 Gruppe]
+    B23 --> B222[Nicht Normalverteilt]
     B22 --> B221[Normalverteilt in jeder Gruppe]
     B21 --> B221
     B22 --> B222[Nicht Normalverteilt]

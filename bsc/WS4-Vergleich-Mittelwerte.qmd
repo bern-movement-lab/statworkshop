@@ -329,7 +329,7 @@ tres
 
 Wir erhalten nun eine Tabelle mit den Resultaten des t-Tests für unabhängige Stichproben, welcher die Differenz zwischen den Stichprobenmittelwerten auf Unterschiedlichkeit von Null prüft. Dabei sind:
 
-- Statistic: Die Teststatisik. Hier der t-Wert. Das heisst, die zum Standardfehler normierte Differenz der Gruppenmittelwerte.
+- Statistic: Die Teststatistik. Hier der t-Wert. Das heisst, die zum Standardfehler normierte Differenz der Gruppenmittelwerte.
 - df: Die Anzahl Freiheitsgrade (engl. degrees of freedom). Im Fall des t-Test für unabhängige Stichproben $n-2$.
 - p: Der p-Wert. Das heisst, die Wahrscheinlichkeit das vorliegende Stichprobenergebnis oder ein extremeres unter der Nullhypothese zu beobachten.
 - Mean Difference: Die mittlere Differenz zwischen den Gruppenmittelwerten.
@@ -664,7 +664,7 @@ Codebook: Der Datensatz umfasst zwei Variablen
 
 ## Lösung 
 
-jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich-MW-Ex2.omv" download>BSc_WS4_Vergleich-MW-Ex2.omv</a>
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex2.omv" download>BSc_WS4_Vergleich_MW_Ex2.omv</a>
 
 ### 1. Formulieren Sie ihre Hypothese.
 
@@ -845,6 +845,8 @@ Führen Sie für alle Fragen eine vollständige statistische Analyse mit dem pas
 
 ## Lösung 1
 
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex4_sol1.omv" download>BSc_WS4_Vergleich_MW_Ex4_sol1.omv</a>
+
 Fragestellung: Haben beide Gruppen bei Eintritt den gleichen Stresslevel?
 
 1. Hypothesen
@@ -921,6 +923,8 @@ t.test(PSSbefore ~ Group, data = prison)
 
 ## Lösung 2
 
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex4_sol2.omv" download>BSc_WS4_Vergleich_MW_Ex4_sol2.omv</a>
+
 Fragestellung: Haben beide Gruppen bei Austritt den gleichen Stresslevel?
 
 1. Hypothesen
@@ -980,6 +984,8 @@ t.test(PSSafter ~ Group, data = prison)
 *Der Stresslevel bei aus dem Gefängnis ist in der Kontrollgruppe (n = 11) im Durchschnitt (Median) um 4.0 [-3.0; 9.0] Punkte höher als in der Sportgruppe (n = 15). Es liegt jedoch keine Evidenz dafür vor, dass sich die beiden Gruppen im Stresslevel bei Austritt aus dem Gefängnis signifikant unterscheiden, Man-Whitney-U = 56.5, p = 0.185.*
 
 ## Lösung 3
+
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex4_sol3.omv" download>BSc_WS4_Vergleich_MW_Ex4_sol3.omv</a>
 
 Fragestellung: Besteht ein Unterschied im Stresslevel zwischen Ein- und Austritt in der Kontrollgruppe?
 
@@ -1045,7 +1051,7 @@ Die paarweisen Differenzen scheinen im QQ-Plot normalverteilt zu sein. Die Prüf
 
 7. Vertrauensintervalle für die Prüfgrösse und Teststatistik bestimmen
 
-**jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > Paired Variables: `PSSafter`, `PSSbefore` (Achtung: Reihenfolge beachten, `PSSafter` sollte links, `PSSafter` sollte rechts im Paired-Variables-Fenster stehen) > Tests: Häkchen bei *Student's t* und *Wilcoxon rank* setzen > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
+**jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > Paired Variables: `PSSafter`, `PSSbefore` (Achtung: Reihenfolge beachten, `PSSafter` sollte links, `PSSbefore` sollte rechts im Paired-Variables-Fenster stehen) > Tests: Häkchen bei *Student's t* und *Wilcoxon rank* setzen > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
 
 Als Alternative können Sie auch einen Einstichproben-t-Test für die Variable `Diff` durchführen: **jamovi** > Register *Analyses* > *T-Tests* > *One Sample T-Test* > Dependent Variables: `Diff` > Tests: *Student's*, *Wilcoxon rank* > Hypothesis: *Test value* = 0 > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
 
@@ -1081,6 +1087,8 @@ wilcox.test(prison_con$PSSafter, prison_con$PSSbefore, paired = TRUE)
 *Der Stresslevel bei Austritt aus dem Gefängnis ist in der Kontrollgruppe (n = 11) im Durchschnitt (Median) um 8 Punkte [0.00003; 16.0] höher als beim Eintritt. Es liegt Evidenz dafür vor, dass sich der Stresslevel bei Austritt aus dem Gefängnis signifikant gegenüber dem Stresslevel bei Eintritt erhöht, Wilcoxon Vorzeichenrang-Test V = 47.5, p = 0.047.*
 
 ## Lösung 4
+
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex4_sol4.omv" download>BSc_WS4_Vergleich_MW_Ex4_sol4.omv</a>
 
 Fragestellung: Besteht ein Unterschied im Stresslevel zwischen Ein- und Austritt in der Sportgruppe?
 
@@ -1127,7 +1135,7 @@ Die Prüfung der Testbedingungen legt nichtparametrische Verfahren zur statistis
 
 Achtung: Filter muss `= Group == Sport` sein. Alle anderen Filter müssen deaktiviert sein.
 
-**jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > Paired Variables: `PSSafter`, `PSSbefore` (Achtung: Reihenfolge beachten, `PSSafter` sollte links, `PSSafter` sollte rechts im Paired-Variables-Fenster stehen) > Tests: Häkchen bei *Student's t* und *Wilcoxon rank* setzen > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
+**jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > Paired Variables: `PSSafter`, `PSSbefore` (Achtung: Reihenfolge beachten, `PSSafter` sollte links, `PSSbefore` sollte rechts im Paired-Variables-Fenster stehen) > Tests: Häkchen bei *Student's t* und *Wilcoxon rank* setzen > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
 
 Als Alternative können Sie auch einen Einstichproben-t-Test für die Variable `Diff` durchführen: **jamovi** > Register *Analyses* > *T-Tests* > *One Sample T-Test* > Dependent Variables: `Diff` > Tests: *Student's*, *Wilcoxon rank* > Hypothesis: Hypothesis: *Test value* = 0 > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.
 
@@ -1156,6 +1164,8 @@ prison_tt4
 *Der Stresslevel bei Austritt aus dem Gefängnis ist in der Sportgruppe (n = 15) im Durchschnitt (Median) um 3.6 Punkte [-7.0; -0.5] tiefer als beim Eintritt. Es liegt Evidenz dafür vor, dass sich der Stresslevel bei Austritt aus dem Gefängnis in der Sportgruppe gegenüber dem Stresslevel bie Eintritt signifikant senkt, Wilcoxon Vorzeichenrang-Test W = 20, p = 0.0246.*
 
 ## Lösung 5
+
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex4_sol5.omv" download>BSc_WS4_Vergleich_MW_Ex4_sol5.omv</a>
 
 Fragestellung: Hat Sport einen Effekt auf den Stresslevel im Vergleich zu einer Kontrollgruppe, die keinen Sport macht? 
 
@@ -1259,7 +1269,11 @@ Codebook: Der Datensatz `bmi_phy_45.csv` umfasst zwei Variablen. Die Skalennivea
 
 ## Lösung
 
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex5.omv" download>BSc_WS4_Vergleich_MW_Ex5.omv</a>
+
 1. Deskriptive Zusammenfassung (Kennzahlen)
+
+-------------------------------------------------------------------------------
 
 Es wird empfohlen, stets die wichtigsten Kennzahlen zu berechnen.
 
@@ -1282,21 +1296,33 @@ desc45
 - Der durchschnittliche BMI von Studentinnen beträgt ca. 21.0 $kg/m^2$ und von Studenten ca. 22.5 $kg/m^2$.
 
 2. Statistische Hypothesen formulieren
-    - $H_0: \mu_w = \mu_m$
-    - $H_A: \mu_w \neq \mu_m$
+
+-------------------------------------------------------------------------------
+
+- $H_0: \mu_w = \mu_m$
+- $H_A: \mu_w \neq \mu_m$
+
 3. Signifkanzniveau festlegen
+
+-------------------------------------------------------------------------------
 
 - $\alpha$ = .05
 
 4. Sind die Daten gepaart oder unabhängig?
 
+-------------------------------------------------------------------------------
+
 Es besteht kein Zusammenhang zwischen dem BMI von Studenten und von Studentinnen. Es handelt sich um nicht gepaarte (unabhängige) Stichproben.
 
 5. Prüfgrösse bestimmen
 
+-------------------------------------------------------------------------------
+
 Die Prüfgrösse ist die Differenz der Mittelwerte: $\mu_m - \mu_w$
 
 6. Voraussetzungen prüfen
+
+-------------------------------------------------------------------------------
 
 - Es handelt sich um Zufallsstichproben. Es kann davon ausgegangen werden, dass die Beobachtungseinheiten unabhängig voneinander sind.
 - Der Stichprobenumfang pro Gruppe ist grösser als 30.
@@ -1314,33 +1340,13 @@ desc45qq <- jmv::descriptives(
 desc45qq
 ```
 
-In beiden Stichproben sind die Daten annähernd normalverteilt.
+In beiden Stichproben sind die Daten annähernd normalverteilt und die Streuungen sind ähnlich. Die Annahmen von Normalverteilung in beiden Gruppen und gleichen Streuungen in den Gruppen nehmen wir als erfüllt an und entscheiden uns aus diesen Gründen für den Zweistichproben t-Test.
 
-7. 95%-Konfidenzintervalle für die Populationsmittelwerte beider Gruppen  berechnen
+7. Teststatistik und p-Wert berechnen
 
-**jamovi** > Register *Analyses* > *Exploration* > *Descriptives* > *Mean Dispersion* > bei *Confidence interval for Mean* ein Häkchen setzen, Vorgabe ist der Wert 95 für ein 95%-CI.
+-------------------------------------------------------------------------------
 
-```{r}
-ci <- jmv::descriptives(
-  formula = bmi ~ Geschlecht,
-  data = bmi_phy_45,
-  ci = TRUE
-)
-
-ci
-```
-
-- Leider liefert der Output hier nicht das korrekte Resultat (das jamovi-Package für den verwendeten Editor ist veraltet). Korrekt sind:
-
-  - 95% CI mean lower bound: m = 21.8504, w = 20.4377
-  - 95% CI mean upper bound: m = 23.1933, w = 21.5302
-  
-- *Physiotherapie-Studentinnen haben einen durchschnittlichen BMI von 20.984 [20.438, 21.530] $kg/m^2$ und Physiotherapie-Studenten haben einen durchschnittlichen BMI von 22.522 [21.850, 23.193] $kg/m^2$. Männer haben im Durchschnitt einen um 1.538 [0.684, 2.392] $kg/m^2$ signifikant höheren BMI als Frauen. Dieses 95%-Konfidenzintervall enthält den Nullwert nicht und wir haben Evidenz gegen die Nullhypothese.*
-
-
-8. Teststatistik und p-Wert berechnen
-
-- **jamovi** > Register *Analyses* > *T-Tests* > *Independent Samples T-Test > Tests:* > *Welch's* und unter > Hypothesis *Group 1 $\neq$ Group 2* wählen. Für das 95%-CI der Differenz zwischen den beiden Gruppen unter > *Additional Statistics* > *Mean difference* und *Confidence interval* wählen.  
+- **jamovi** > Register *Analyses* > *T-Tests* > *Independent Samples T-Test > Tests:* > *Students's* und unter > Hypothesis *Group 1 $\neq$ Group 2* wählen. Für das 95%-CI der Differenz zwischen den beiden Gruppen unter > *Additional Statistics* > *Mean difference* und *Confidence interval* wählen.
 
 - Für die grafische Anzeige der 95%-Konfidenzintervalle kann unter *Additional Statistics* > *Descriptive Plots* gewählt werden.
 
@@ -1349,19 +1355,47 @@ ttest <- jmv::ttestIS(
   formula = bmi ~Geschlecht,
   data = bmi_phy_45,
   vars = bmi,
-  students = FALSE,
-  welchs = TRUE,
+  students = TRUE,
   meanDiff = TRUE,
   ci = TRUE,
   plots = TRUE
 )
-
 ttest
+tresdf <- ttest$ttest$asDF
+t <- round(tresdf$`stat[stud]`, digits = 2)
+p <- round(tresdf$`p[stud]`, digits = 3)
+df <- tresdf$`df[stud]`
+if (p < 0.001) {
+  p <- "<0.001" 
+}
+diffmean <- round(tresdf$`md[stud]`, digits = 2)
+cilower <- round(tresdf$`cil[stud]`, digits = 2)
+ciupper <- round(tresdf$`ciu[stud]`, digits = 2)
+```
+
+Wenn man nun zusätzlich zur Intervallschätzung der mittleren Differenz noch Intervallschätzer für die jeweiligen Gruppenmittelwerte möchte, kann dies über Einstichproben t-Tests erreicht werden. In **jamovi** kann man das erreichen indem man bei Register *Analyses* > *Descriptives* unter *Statistics* > *Mean Dispersion* > *Confidence interval for Mean 95%* auswählt.
+
+```{r}
+desc <- jmv::descriptives(
+  formula = bmi ~ Geschlecht,
+  data = bmi_phy_45,
+  ci = TRUE
+)
+desc
+descdf <- desc$descriptives$asDF
+meanw <- descdf$`bmi[meanw]`
+meanm <- descdf$`bmi[meanm]`
+ciLowerw <- descdf$`bmi[ciLowerw]`
+ciUpperw <- descdf$`bmi[ciUpperw]`
+ciLowerm <- descdf$`bmi[ciLowerm]`
+ciUpperm <- descdf$`bmi[ciUpperm]`
 ```
 
 8. Schlussfolgerung
 
-* *Der durchschnittliche BMI von Physiotherapie-Studentinnen (20.984 [20.453, 21.515] $kg/m^2$) unterscheidet sich signifikant vom durchschnittlichen BMI von Physiotherapie-Studenten (22.522 [21.869, 23.175] $kg/m^2$). Physiotherapie-Studenten haben im Durchschnitt einen um 1.538 [0.684, 2.392] $kg/m^2$ höheren BMI als Physiotherapie-Studentinnen, $t$ = 3.581, $df$ = 84.5, $p$ = 0.0006.*   
+-------------------------------------------------------------------------------
+
+* *Der durchschnittliche BMI von Physiotherapie-Studentinnen (`r round(meanw, digits = 2)` [`r round(ciLowerw, digits = 2)`, `r round(ciUpperw, digits = 2)`] $kg/m^2$) unterscheidet sich signifikant vom durchschnittlichen BMI von Physiotherapie-Studenten (`r round(meanm, digits = 2)` [`r round(ciLowerm, digits = 2)`, `r round(ciUpperm, digits = 2)`] $kg/m^2$). Physiotherapie-Studenten haben im Durchschnitt einen um `r diffmean` [`r cilower`, `r ciupper`] $kg/m^2$ höheren BMI als Physiotherapie-Studentinnen, $t$ = `r t`, $df$ = `r df`, $p$ = `r p`.*
 
 :::
 
@@ -1390,12 +1424,17 @@ Hat das neue Schlafmittel einen Effekt auf die Schlafdauer? Führen Sie eine inf
 
 ## Lösung 
 
+jamovi Lösung: <a href="../solutions/BSc_WS4_Vergleich_MW_Ex6.omv" download>BSc_WS4_Vergleich_MW_Ex6.omv</a>
+
 1. Datensatz einlesen und Struktur analysieren  
+
+-------------------------------------------------------------------------------
 
 * Der Datensatz umfasst drei Variablen `Proband`, `ohne_Med` und `mit_Med` von 20 Proband:innen.   
 
 2. Deskriptive Zusammenfassung (Kennzahlen)   
 
+-------------------------------------------------------------------------------
 
 ```{r}
 medi <- read_csv("../data/schlafmittel.csv")
@@ -1413,28 +1452,20 @@ desc_medi
 
 3. Statistische Hypothesen   
 
+-------------------------------------------------------------------------------
+
 * $H_0: \mu_{diff} = 0$   
 * $H_A: \mu_{diff} \neq 0$  
 
 4. Sind die Daten gepaart oder unabhängig?   
 
+-------------------------------------------------------------------------------
+
 * Es handelt sich um zwei Messungen an den gleichen Probanden: Schlafdauer einmal ohne und einmal mit dem neuen Medikament. In diesem Fall besteht ein Zusammenhang zwischen der ersten und der zweiten Messung, d.h. die Daten sind gepaart.   
-* Der Zusammenhang zwischen den Messungen kann in einem Streudiagramm (engl. scatterplot) dargestellt werden.   
-
-* **jamovi** > Register *Analyses* > *Exploration* > *Scatterplot* > `ohne_Med` als X-Axis, `mit_Med` als Y-Axis.   
-
-```{r}
-library(scatr)
-scatr::scat(
-  data = medi,
-  x = "ohne_Med",
-  y = "mit_Med"
-)
-```
-
-* Das Streudiagramm zeigt in der Tendenz, dass Testpersonen, die ohne Medikament länger schlafen auch mit Medikament länger schlafen. Es besteht ein postiver Zusammenhang zwischen der Schlafdauer ohne und mit Medikament (siehe auch unter Korrelation).   
 
 5. Prüfgrösse  
+
+-------------------------------------------------------------------------------
 
 * Die Prüfgrösse bei gepaarten Daten ist der Mittelwert der paarweisen Differenzen $\mu_{diff}$  
 * Die paarweisen Differenzen müssen als neue Variable berechnet werden.  
@@ -1444,7 +1475,6 @@ scatr::scat(
 ```{r}
 medi$diff <- medi$mit_Med - medi$ohne_Med
 ```
-
 
 ```{r}
 desc_diff <- jmv::descriptives(
@@ -1457,70 +1487,42 @@ desc_diff
 
 6. Voraussetzungen prüfen   
 
+-------------------------------------------------------------------------------
+
 * Es handelt sich um eine Zufallsstichprobe und wir können davon ausgehen, dass die Beobachtungseinheiten voneinander unabhängig sind.  
-* Der Stichprobenumfang ist grösser als 12; ein parametrischer Test ist möglich.  
-* Ist die Prüfgrösse normalverteilt?  
+* Der Stichprobenumfang ist kleiner als 30. Man kann also nicht zuverlässig beurteilen ob die Prüfgrösse (paarweise Differenzen) normalverteilt ist. Darum kommt hier der Wilcoxon Rank Test zur Anwendung.
 
-* **jamovi** > Register *Analyses* > *Exploration* > `diff` in *Variables* auswählen > *Plots* > *Q-Q Plots* > Häkchen bei *Q-Q* setzen.   
+7. Teststatistik und $p$-Wert berechnen  
 
-```{r}
-medi_qq <- jmv::descriptives(
-  data = medi,
-  vars = diff,
-  qq = TRUE
-)
+-------------------------------------------------------------------------------
 
-medi_qq
-```
-
-* Der QQ-Plot liefert keine Evidenz gegen die Annahme, dass die paarweisen Differenzen normalverteilt sind.    
-
-7. 95%-Konfidenzintervall für $\hat{\mu}_{diff}$ berechnen   
-
-* **jamovi** > Register *Analyses* > *Descriptives* > `diff` als Variable auswählen > *Statistics* > *Mean Dispersion*: Häkchen bei *Confidence Interval for Mean* setzen.  
+* **jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > 1. `mit_Med`, 2. `ohne_Med` als *Paired Variables* einsetzen (Achtung: Reihenfolge beachten)> *Tests* > *Wilcoxon rank* wählen; unter > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.  
 
 ```{r}
-medi_ci <- descriptives(
-  data = medi,
-  vars = diff,
-  ci = TRUE
-)
-
-medi_ci
-```
-
-* Leider liefert der Output hier nicht das korrekte Resultat (das jamovi-Package für den verwendeten Editor ist veraltet). Korrekt sind:   
-  - 95% CI mean lower bound: 0.0798   
-  - 95% CI mean upper bound: 0.7092  
-* *Die Einnahme des Schlafmittels verlängert den Schlaf im Durchschnitt um 0.395 [0.080, 0.709] Stunden. Das 95%-Konfidenzintervall beinhaltet den Nullwert nicht und wir haben Evidenz gegen die Nullhypothese, bzw. Evidenz für einen signifikanten Effekt des Medikaments auf die Schlafdauer.*  
-
-8. Teststatistik und $p$-Wert berechnen  
-
-Die Berechnung der Teststatistik $t$ und des $p$-Werts kann auf zweierlei Arten erfolgen:  
-
-* Variante 1: Als $t$-Test für verbundene Stichproben oder  
-* Variante 2: Als Einstichproben-$t$-Test mit der Variablen `diff` und dem Referenzwert 0 (siehe Hypothesen oben)  
-
-<br> 
-
-* Variante 1: **jamovi** > Register *Analyses* > *T-Tests* > *Paired Samples T-Test* > 1. `mit_Med`, 2. `ohne_Med` als *Paired Variables* einsetzen (Achtung: Reihenfolge beachten)> *Tests* > *Student's* wählen; unter > Additional Statistics: Häkchen bei *Mean difference* und *Confidence Interval* setzen.  
-
-* Variante 2: **jamovi** > Register *Analyses* > *T-Tests* > *One Sample T-Test* > `diff` in *Dependent Variables* einsetzen  > Tests: *Student's* wählen, unter > *Additional Statistics* Häkchen bei *Mean difference* und *Confidence Interval* setzen.  
-
-```{r}
-medi_ostt <- jmv::ttestOneS(
-  data = medi,
-  vars = "diff",
-  meanDiff = TRUE,
-  ci = TRUE
-)
-
-medi_ostt
+ttest <- jmv::ttestPS(
+                    pairs = list(list(i1 = "mit_Med", i2 = "ohne_Med")),
+                    data = medi,
+                    students = FALSE,
+                    wilcoxon = TRUE,
+                    meanDiff = TRUE,
+                    ci = TRUE
+                  )
+ttest
+tresdf <- ttest$ttest$asDF
+t <- round(tresdf$`stat[wilc]`, digits = 2)
+p <- round(tresdf$`p[wilc]`, digits = 3)
+df <- tresdf$`df[wilc]`
+if (p < 0.001) {
+  p <- "<0.001" 
+}
+diffmean <- round(tresdf$`md[wilc]`, digits = 2)
+cilower <- round(tresdf$`cil[wilc]`, digits = 2)
+ciupper <- round(tresdf$`ciu[wilc]`, digits = 2)
 ```
 
 9. Schlussfolgerung   
 
-* *Geprüft wurde die Frage, ob ein neues Schlafmittel einen Effekt auf die Schlafdauer hat. Die Studie mit 20 Testpersonen ergab, das die Einnahme des Schlafmittels den Schlaf im Durchschnitt signifikant um 0.395 [0.080, 0.709] Stunden verlängert, $t$ = 2.624, $df$ = 19, $p$ = .017.*  
-* Diskussion: Wir ermitteln eine durchsnittliche Verlängerung der Schlafdauer um 0.395 Stunden. 0.395 Stunden entsprechen 23.7 Minuten. Ob die Verlängerug der Schlafdauer um 23.7 Minuten klinisch relevant ist, d.h. für Menschen mit Schlafstörungen einen subjektiv bemerkbaren Effekt hat, müsste an anderer Stelle geklärt werden.
+* *Geprüft wurde die Frage, ob ein neues Schlafmittel einen Effekt auf die Schlafdauer hat. Die Studie mit 20 Testpersonen ergab, dass die Einnahme des Schlafmittels den Schlaf im Durchschnitt signifikant um `r diffmean` [`r cilower`, `r ciupper`] Stunden verlängert, Wilcox $W$ = `r t`, $p$ = `r p`.*  
+* Diskussion: Wir ermitteln eine durchschnittliche Verlängerung der Schlafdauer um `r diffmean` Stunden. `r diffmean` Stunden entsprechen `r diffmean*60` Minuten. Ob die Verlängerung der Schlafdauer um `r diffmean*60` Minuten klinisch relevant ist, d.h. für Menschen mit Schlafstörungen einen subjektiv bemerkbaren Effekt hat, müsste an anderer Stelle geklärt werden.
 
 :::
